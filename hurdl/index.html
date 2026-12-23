@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Hurdl blocks the apps and websites you choose, and asks for a little effort before it opens them. In pre-release for Android and Linux.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Hurdl</title>
+<style>
+  :root { --bg: #f6f6f9; --card: #fff; --ink: #1a1b20; --soft: #5a5c68; --blue: #3f4dc4; --pale: #9aa8ff; --on: #fff; --line: #dcdde6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #131419; --card: #1d1f27; --ink: #ececf2; --soft: #a9abb8; --blue: #9aa8ff; --pale: #3f4dc4; --on: #131419; --line: #343644; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: var(--blue); }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding-top: 1.2rem; padding-bottom: 1.2rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; font-weight: 750; font-size: 1.2rem; }
+  .brand img { width: 2.2rem; height: 2.2rem; }
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center; padding-top: 3.5rem; padding-bottom: 4rem; }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.7rem); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 1.2rem; text-wrap: balance; }
+  .lead { font-size: 1.2rem; color: var(--soft); margin: 0 0 1.3rem; }
+  .status { margin: 0; }
+  .try { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 1.6rem; }
+  .try h2 { font-size: 1.25rem; margin: 0 0 .3rem; }
+  .try p { margin: 0 0 1rem; color: var(--soft); font-size: 1rem; }
+  .line { font: 1.05rem/1.7 ui-monospace, "Noto Sans Mono", Consolas, monospace; margin: 0 0 .8rem !important; user-select: none; }
+  .line .ok { color: var(--blue); font-weight: 700; }
+  .line .bad { background: #c2362f; color: #fff; border-radius: 3px; }
+  input { width: 100%; font: 1.05rem ui-monospace, "Noto Sans Mono", Consolas, monospace; padding: .8rem 1rem; border-radius: 14px; border: 1px solid var(--soft); background: var(--bg); color: var(--ink); }
+  .bar { height: 14px; border-radius: 7px; margin-top: 1.1rem; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 7px; background: repeating-linear-gradient(118deg, var(--blue) 0 14px, var(--pale) 14px 24px); transition: width .15s; }
+  .try output { display: block; margin-top: .8rem; font-size: 1rem; min-height: 3.2em; }
+  .band { background: var(--card); border-block: 1px solid var(--line); }
+  .points { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem 3.5rem; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .points h2, .note h2 { font-size: 1.3rem; line-height: 1.3; margin: 0 0 .4rem; letter-spacing: -.01em; }
+  .points p, .note p { margin: 0; color: var(--soft); }
+  .note { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .note p { max-width: 40rem; }
+  footer { border-top: 1px solid var(--line); font-size: .95rem; color: var(--soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; padding-top: 1.4rem; padding-bottom: 2rem; }
+  @media (max-width: 760px) { .hero, .points { grid-template-columns: 1fr; gap: 2.2rem; } .hero { padding-top: 1.8rem; padding-bottom: 3rem; } }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <span class="brand"><img src="icon.svg" alt=""> Hurdl</span>
+  <a href="privacy/">Privacy</a>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Make your bad habits harder to reach.</h1>
+      <p class="lead">Hurdl blocks the apps and websites you choose. You can still open them, but you have to do something first: retype a passage, write a few honest sentences, or go for a walk.</p>
+      <p class="status"><strong>Not out yet.</strong> Hurdl is being tested on Android and Linux.</p>
+    </div>
+    <div class="try">
+      <h2>Try a small one</h2>
+      <p>Type this line to get past it.</p>
+      <p class="line" id="line">Do I really want to open this now?</p>
+      <input id="typed" aria-label="Type the line above" aria-describedby="line" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div class="bar" aria-hidden="true"><i id="done"></i></div>
+      <output id="said" for="typed"></output>
+    </div>
+  </section>
+
+  <div class="band">
+    <section class="wrap points">
+      <div><h2>Block what you like</h2><p>Pick single apps and websites, or a whole category such as social media. Take anything off a category and it stays off.</p></div>
+      <div><h2>Leave room for it</h2><p>Set free windows when things open by themselves, a daily allowance, or both.</p></div>
+      <div><h2>Easier takes longer</h2><p>Making your rules stricter works at once. Making them easier can wait a day, then Hurdl asks if you still want to.</p></div>
+      <div><h2>Time away counts</h2><p>Exercise, a long call or a day without unlocking can earn points, which buy a little extra time. You can switch points off.</p></div>
+    </section>
+  </div>
+
+  <section class="wrap note">
+    <h2>It keeps things from you, not from thieves</h2>
+    <p>Hurdl also has a vault for notes, passwords and photos you'd rather not reach for. It is meant to be annoying to open, not secure, so don't keep anything important in it.</p>
+    <h2 style="margin-top:2rem">Your data stays yours</h2>
+    <p>There are no ads, no analytics and no Hurdl server. Syncing is optional and uses your own Google Drive. The <a href="privacy/">privacy policy</a> has the details.</p>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Made by <a href="/">Maxwell Freeman</a></span><a href="privacy/">Privacy policy</a><a href="mailto:freeman.maxwell@outlook.com">Contact</a></div></footer>
+
+<script>
+  const line = document.getElementById("line"), typed = document.getElementById("typed"), done = document.getElementById("done"), said = document.getElementById("said");
+  const want = line.textContent;
+  typed.addEventListener("input", () => {
+    // Phone keyboards may capitalise by themselves, or add a space at the end.
+    const got = typed.value.trimEnd().length >= want.length ? typed.value.trimEnd() : typed.value;
+    let ok = 0;
+    while (ok < got.length && ok < want.length && got[ok] === want[ok]) ok++;
+    const wrong = got.length > ok;
+    const part = (text, name) => Object.assign(document.createElement("span"), { textContent: text, className: name });
+    line.replaceChildren(part(want.slice(0, ok), "ok"), part(wrong ? want.slice(ok, ok + 1) : "", "bad"), want.slice(wrong ? ok + 1 : ok));
+    done.style.width = 100 * ok / want.length + "%";
+    const text = ok === want.length && !wrong ? "You're through. That pause is all Hurdl does. The real ones take longer." : wrong ? "Not quite. Go back to the marked letter." : "";
+    if (said.textContent !== text) said.textContent = text;
+  });
+</script>
+</body>
+</html>
